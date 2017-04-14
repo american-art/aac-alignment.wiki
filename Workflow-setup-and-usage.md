@@ -1,6 +1,6 @@
 ## Prerequisites: 
 
-0. Have Python 2.7+ and Java 1.8.+ SDK installed on the machine.
+0. Have Python 2.7+ and Java 1.8+ SDK installed on the machine.
 
 1. AAC Workflow folders setup
      * Setup a root directory that should contain all aac files in environmental variable $AAC_ROOT. It should be updated in file https://github.com/american-art/aac-alignment/blob/master/auto_workflow/paths.sh
@@ -54,14 +54,14 @@
      * `cd apache-jena-fuseki-2.4.1`
      * Run `./fuseki-server` and add two new "persistent" dataset named, 'american-art' and 'american-art-dev' at http://localhost:3030/manage.html in browser. 
      * Kill the server process and do `cd <fuseki_dir>/run/configuration`
-     * Update files `american-art.ttl` and `american-art-dev.ttl` as shown below.
+     * Update files `american-art` and `american-art-dev` as shown below. ([american-art](https://github.com/american-art/aac-alignment/wiki/Workflow-setup-and-usage#american-artttl-update-tdblocation-correctly), [american-art-dev](https://github.com/american-art/aac-alignment/wiki/Workflow-setup-and-usage#american-art-devttl-update-tdblocation-correctly)
      * Run `./fuseki-server &` to start fuseki server at http://localhost:3030
 
 2. HTTP Web Server for Pubby
     * Setup http server of your choice e.g. Apache Tomcat 
     * Setup apache tomcat and start http server.
     * Go to http://localhost:8080 in browser and add web-app "american-art"
-    * Update file `<tomcat_directory>/webapps/american-art/WEB-INF/config.ttl` as shown below.
+    * Update file `<tomcat_directory>/webapps/american-art/WEB-INF/config.ttl` as shown [below](https://github.com/american-art/aac-alignment/wiki/Workflow-setup-and-usage#configttl).
     * pubby configuration and other files are maintained at https://github.com/american-art/pubby 
     * Run `./startup.sh &` to start http pubby server at http://localhost:8080
 
@@ -73,7 +73,7 @@
 4. Reverse proxy server for managing all servers
     * Setup http web reverse proxy server of your choice. e.g. Apache Nginx
     * Generally nginx is installed at `/etc/nginx`
-    * Update file `/etc/nginx/conf.d/american-art.conf`as shown below.
+    * Update file `/etc/nginx/conf.d/american-art.conf`as shown [below](https://github.com/american-art/aac-alignment/wiki/Workflow-setup-and-usage#american-artconf).
     * Use `service nginx start/stop/restart` after any update in configuration files
     * After correct proxy setups below different endpoint should be mapped:
         * (Fuseki) http://localhost:3030 -> http://data.americanartcollaborative.org:3030
@@ -303,13 +303,13 @@ server {
 ### Misc scripts
 * `cd $AAC_ROOT/aac-alignment/auto_workflow` 
 * `git pull`
-* `auto_import.py` - Used for dropping and re-uploading RDF data from ".n3.zip" for a given <museum>
-* `auto_workflow.py` - Used to read <museum> specific configurations and setup Apache Spark workflow.
-* `config.py` - Used to set high level configurations like adding new <museum>.
-* `drop_graph.py dev|pro <museum>` - Used to clean repo directory and development|production triple store for <museum>.
-* `drop_graph.py dev|pro .` - Used to clean repo directory and development|production triple store.
-* `paths.sh` - Used to setup all the dependency in the command line.
-* `remote_auto_update.py` - Used for flask server for various administrative tasks.
+* `auto_import.py` - Used for dropping and re-uploading RDF data based on ".n3.zip" files inside different folders under a given **museum**'s rood directory.
+* `auto_workflow.py` - Used to read **museum** specific configurations and setup Apache Spark workflow.
+* `config.py` - Used to set high level configurations like adding new **museum**.
+* `drop_graph.py dev|pro <museum>` - Used to clean repo directory and development|production triple store for a give  **museum**.
+* `drop_graph.py dev|pro .` - Used to clean repo directory and development|production triple store for all museums.
+* `paths.sh` - Used to setup dependency paths required for workflow.
+* `remote_auto_update.py` - Used to setup flask server for various administrative tasks.
 * `remote_auto_update_dev|pro.sh` - Used to run automate workflow by getting latest data/models from github, applying models, generating RDF in .n3.zip, pusing RDF files to github and pushing RDF to triple store.
-* `workflow_config_<museum>.py` - Used to define <museum> specific configurations
+* `workflow_config_<museum>.py` - Used to define **museum** specific configurations
 
