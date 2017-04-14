@@ -54,7 +54,7 @@
      * `cd apache-jena-fuseki-2.4.1`
      * Run `./fuseki-server` and add two new "persistent" dataset named, 'american-art' and 'american-art-dev' at http://localhost:3030/manage.html in browser. 
      * Kill the server process and do `cd <fuseki_dir>/run/configuration`
-     * Update files `american-art` and `american-art-dev` as shown below. ([american-art](https://github.com/american-art/aac-alignment/wiki/Workflow-setup-and-usage#american-artttl-update-tdblocation-correctly), [american-art-dev](https://github.com/american-art/aac-alignment/wiki/Workflow-setup-and-usage#american-art-devttl-update-tdblocation-correctly)
+     * Update files `american-art` and `american-art-dev` as shown below. ([american-art](https://github.com/american-art/aac-alignment/wiki/Workflow-setup-and-usage#american-artttl-update-tdblocation-correctly), [american-art-dev](https://github.com/american-art/aac-alignment/wiki/Workflow-setup-and-usage#american-art-devttl-update-tdblocation-correctly))
      * Run `./fuseki-server &` to start fuseki server at http://localhost:3030
 
 2. HTTP Web Server for Pubby
