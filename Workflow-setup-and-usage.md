@@ -311,6 +311,6 @@ server {
 * `paths.sh` - Used to setup dependency paths required for workflow.
 * `remote_auto_update.py` - Used to setup flask server for various administrative tasks.
 * `remote_auto_update_dev|pro.sh` - Used to run automate workflow by getting latest data/models from github, applying models, generating RDF in .n3.zip, pusing RDF files to github and pushing RDF to triple store.
-* `remote_auto_update_dev_build_only.sh` - The only difference to `remote_auto_update_dev_build_only.sh` is that this script will NOT upload data to triple store.
+* `remote_auto_update_dev_build_only.sh` - The only difference to `remote_auto_update_dev.sh` is that this script will NOT upload data to triple store.
 * `workflow_config_<museum>.py` - Used to define **museum** specific configurations
 
