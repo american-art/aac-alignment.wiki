@@ -303,7 +303,8 @@ server {
 ### Misc scripts
 * `cd $AAC_ROOT/aac-alignment/auto_workflow` 
 * `git pull`
-* `auto_import.py` - Used for dropping and re-uploading RDF data based on ".n3.zip" files inside different folders under a given **museum**'s rood directory.
+* `auto_import.py` - Used for dropping and re-uploading RDF data based on ".n3.zip" files inside different folders under a given **museum**'s rood directory. It will also create a `consolidated_data.n3.zip` file in root folder.
+* `auto_import_from_url.py` - Used for import data from a config file which contains the url of data files (`data_file_config.json` is an example).
 * `auto_workflow.py` - Used to read **museum** specific configurations and setup Apache Spark workflow.
 * `config.py` - Used to set high level configurations like adding new **museum**.
 * `drop_graph.py dev|pro <museum>` - Used to clean repo directory and development|production triple store for a give  **museum**.
